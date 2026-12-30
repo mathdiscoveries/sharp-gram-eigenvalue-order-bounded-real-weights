@@ -1,0 +1,341 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.Cube",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => Fin n → Bool"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "prob",
+              "type": "MeasureTheory.IsProbabilityMeasure P"
+            },
+            {
+              "binder": "explicit",
+              "name": "meas",
+              "type": "Measurable w"
+            },
+            {
+              "binder": "explicit",
+              "name": "weight_le",
+              "type": "∀ᵐ (ω : Ω) ∂P, ∀ (i : Fin n), |w ω i| ≤ 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "unit_mem",
+              "type": "∀ᵐ (ω : Ω) ∂P, g ω ∈ U"
+            },
+            {
+              "binder": "explicit",
+              "name": "memLp",
+              "type": "∀ (x : ContinuousWeightReluGramSqrtLaw.Cube n), MeasureTheory.MemLp (fun (ω : Ω) => g ω (ContinuousWeightReluGramSqrtLaw.dot (w ω) x)) 2 P"
+            }
+          ],
+          "name": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.mk",
+          "type": "∀ {U : Set (ℝ → ℝ)} {n : ℕ} {Ω : Type} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {w : Ω → Fin n → ℝ}\n  {g : Ω → ℝ → ℝ},\n  MeasureTheory.IsProbabilityMeasure P →\n    Measurable w →\n      (∀ᵐ (ω : Ω) ∂P, ∀ (i : Fin n), |w ω i| ≤ 1) →\n        (∀ᵐ (ω : Ω) ∂P, g ω ∈ U) →\n          (∀ (x : ContinuousWeightReluGramSqrtLaw.Cube n),\n              MeasureTheory.MemLp (fun (ω : Ω) => g ω (ContinuousWeightReluGramSqrtLaw.dot (w ω) x)) 2 P) →\n            ContinuousWeightReluGramSqrtLaw.IsNeuronLaw U P w g"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "prob",
+          "projection": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.prob",
+          "type": "MeasureTheory.IsProbabilityMeasure P"
+        },
+        {
+          "binder": "explicit",
+          "name": "meas",
+          "projection": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.meas",
+          "type": "Measurable w"
+        },
+        {
+          "binder": "explicit",
+          "name": "weight_le",
+          "projection": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.weight_le",
+          "type": "∀ᵐ (ω : Ω) ∂P, ∀ (i : Fin n), |w ω i| ≤ 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "unit_mem",
+          "projection": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.unit_mem",
+          "type": "∀ᵐ (ω : Ω) ∂P, g ω ∈ U"
+        },
+        {
+          "binder": "explicit",
+          "name": "memLp",
+          "projection": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.memLp",
+          "type": "∀ (x : ContinuousWeightReluGramSqrtLaw.Cube n), MeasureTheory.MemLp (fun (ω : Ω) => g ω (ContinuousWeightReluGramSqrtLaw.dot (w ω) x)) 2 P"
+        }
+      ],
+      "kind": "structure",
+      "name": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw",
+      "type": "Set (ℝ → ℝ) →\n  {n : ℕ} → {Ω : Type} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Fin n → ℝ) → (Ω → ℝ → ℝ) → Prop"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.boundedReluUnits",
+      "type": "ℕ → Set (ℝ → ℝ)",
+      "value": "fun (n : ℕ) => {g : ℝ → ℝ | ∃ (b : ℝ), |b| ≤ ↑n ∧ g = ContinuousWeightReluGramSqrtLaw.relu b}",
+      "value_typed": "fun (n : ℕ) => {g : ℝ → ℝ | ∃ (b : ℝ), |b| ≤ (↑n : ℝ) ∧ g = ContinuousWeightReluGramSqrtLaw.relu b}"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.dot",
+      "type": "{n : ℕ} → (Fin n → ℝ) → ContinuousWeightReluGramSqrtLaw.Cube n → ℝ",
+      "value": "fun {n : ℕ} (w : Fin n → ℝ) (x : ContinuousWeightReluGramSqrtLaw.Cube n) =>\n  ∑ i : Fin n, w i * ContinuousWeightReluGramSqrtLaw.sgn (x i)"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.gramMatrix",
+      "type": "{n : ℕ} →\n  {Ω : Type} →\n    [inst : MeasurableSpace Ω] →\n      MeasureTheory.Measure Ω →\n        (Ω → Fin n → ℝ) →\n          (Ω → ℝ → ℝ) → Matrix (ContinuousWeightReluGramSqrtLaw.Cube n) (ContinuousWeightReluGramSqrtLaw.Cube n) ℝ",
+      "value": "fun {n : ℕ} {Ω : Type} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (w : Ω → Fin n → ℝ) (g : Ω → ℝ → ℝ) =>\n  Matrix.of fun (x y : ContinuousWeightReluGramSqrtLaw.Cube n) =>\n    ∫ (ω : Ω), g ω (ContinuousWeightReluGramSqrtLaw.dot (w ω) x) * g ω (ContinuousWeightReluGramSqrtLaw.dot (w ω) y) ∂P",
+      "value_typed": "fun {n : ℕ} {Ω : Type} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (w : Ω → Fin n → ℝ) (g : Ω → ℝ → ℝ) =>\n  (Matrix.of :\n      (ContinuousWeightReluGramSqrtLaw.Cube n → ContinuousWeightReluGramSqrtLaw.Cube n → ℝ) →\n        Matrix (ContinuousWeightReluGramSqrtLaw.Cube n) (ContinuousWeightReluGramSqrtLaw.Cube n) ℝ)\n    fun (x y : ContinuousWeightReluGramSqrtLaw.Cube n) =>\n    ∫ (ω : Ω), g ω (ContinuousWeightReluGramSqrtLaw.dot (w ω) x) * g ω (ContinuousWeightReluGramSqrtLaw.dot (w ω) y) ∂P"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.gramOptimum",
+      "type": "Set (ℝ → ℝ) → ℕ → ℝ",
+      "value": "fun (U : Set (ℝ → ℝ)) (n : ℕ) => sSup (ContinuousWeightReluGramSqrtLaw.smallestEigenvalues U n)"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.minEigenvalue",
+      "type": "{n : ℕ} → Matrix (ContinuousWeightReluGramSqrtLaw.Cube n) (ContinuousWeightReluGramSqrtLaw.Cube n) ℝ → ℝ",
+      "value": "fun {n : ℕ} (K : Matrix (ContinuousWeightReluGramSqrtLaw.Cube n) (ContinuousWeightReluGramSqrtLaw.Cube n) ℝ) =>\n  sInf (spectrum ℝ K)"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.relu",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (b u : ℝ) => max 0 (u - b)"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.reluUnits",
+      "type": "Set (ℝ → ℝ)",
+      "value": "{g : ℝ → ℝ | ∃ (b : ℝ), g = ContinuousWeightReluGramSqrtLaw.relu b}"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.sgn",
+      "type": "Bool → ℝ",
+      "value": "fun (b : Bool) => if b = true then 1 else -1"
+    },
+    {
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.smallestEigenvalues",
+      "type": "Set (ℝ → ℝ) → ℕ → Set ℝ",
+      "value": "fun (U : Set (ℝ → ℝ)) (n : ℕ) =>\n  {lam : ℝ |\n    ∃ (Ω : Type) (x : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (w : Ω → Fin n → ℝ) (g : Ω → ℝ → ℝ),\n      ContinuousWeightReluGramSqrtLaw.IsNeuronLaw U P w g ∧\n        lam = ContinuousWeightReluGramSqrtLaw.minEigenvalue (ContinuousWeightReluGramSqrtLaw.gramMatrix P w g)}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ContinuousWeightReluGramSqrtLaw.unitClass.eq_1",
+          "statement": "ContinuousWeightReluGramSqrtLaw.unitClass = {g : ℝ → ℝ | (∀ (a b : ℝ), AbsolutelyContinuousOnInterval g a b) ∧ ∃ (h : ℝ → ℝ), eVariationOn h Set.univ ≤ 1 ∧ deriv g =ᵐ[MeasureTheory.volume] h}"
+        }
+      ],
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.unitClass",
+      "type": "Set (ℝ → ℝ)",
+      "value": "{g : ℝ → ℝ |\n  (∀ (a b : ℝ), AbsolutelyContinuousOnInterval g a b) ∧\n    ∃ (h : ℝ → ℝ), eVariationOn h Set.univ ≤ 1 ∧ deriv g =ᵐ[MeasureTheory.volume] h}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ContinuousWeightReluGramSqrtLaw.walsh.eq_1",
+          "statement": "∀ {n : ℕ} (g : ℝ → ℝ) (w : Fin n → ℝ) (T : Finset (Fin n)), ContinuousWeightReluGramSqrtLaw.walsh g w T = (2 ^ n)⁻¹ * ∑ x : ContinuousWeightReluGramSqrtLaw.Cube n, g (ContinuousWeightReluGramSqrtLaw.dot w x) * ∏ i ∈ T, ContinuousWeightReluGramSqrtLaw.sgn (x i)"
+        }
+      ],
+      "kind": "def",
+      "name": "ContinuousWeightReluGramSqrtLaw.walsh",
+      "type": "{n : ℕ} → (ℝ → ℝ) → (Fin n → ℝ) → Finset (Fin n) → ℝ",
+      "value": "fun {n : ℕ} (g : ℝ → ℝ) (w : Fin n → ℝ) (T : Finset (Fin n)) =>\n  (2 ^ n)⁻¹ *\n    ∑ x : ContinuousWeightReluGramSqrtLaw.Cube n,\n      g (ContinuousWeightReluGramSqrtLaw.dot w x) * ∏ i ∈ T, ContinuousWeightReluGramSqrtLaw.sgn (x i)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gramMatrix",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gramOptimum",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.minEigenvalue",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.unitClass",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.walsh",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ContinuousWeightReluGramSqrtLaw.gramMatrix_spectrum",
+      "statement": "∀ (U : Set (ℝ → ℝ)) {n : ℕ} {Ω : Type} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (w : Ω → Fin n → ℝ) (g : Ω → ℝ → ℝ), ContinuousWeightReluGramSqrtLaw.IsNeuronLaw U P w g → (ContinuousWeightReluGramSqrtLaw.gramMatrix P w g).PosSemidef ∧ IsLeast (spectrum ℝ (ContinuousWeightReluGramSqrtLaw.gramMatrix P w g)) (ContinuousWeightReluGramSqrtLaw.minEigenvalue (ContinuousWeightReluGramSqrtLaw.gramMatrix P w g)) ∧ ∀ (lam : ℝ), lam ≤ ContinuousWeightReluGramSqrtLaw.minEigenvalue (ContinuousWeightReluGramSqrtLaw.gramMatrix P w g) ↔ ∀ (c : ContinuousWeightReluGramSqrtLaw.Cube n → ℝ), lam * ∑ x : ContinuousWeightReluGramSqrtLaw.Cube n, c x ^ 2 ≤ ∑ x : ContinuousWeightReluGramSqrtLaw.Cube n, ∑ y : ContinuousWeightReluGramSqrtLaw.Cube n, c x * c y * ContinuousWeightReluGramSqrtLaw.gramMatrix P w g x y",
+      "statement_sha256": "1c374917450aac71eebeb7a5a977856f4ef4a6bd294d185b626db5b9cf0c9433"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+      "statement": "∀ (n : ℕ), 2 ≤ n → 3 * 10 ^ (-8) / (√↑n * (↑⌈Real.log ↑n⌉₊ + 8) ^ 2) ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n",
+      "statement_sha256": "4a2739d98648df8bd3d1c517c5d29bd6821786070d0fb17551dceb27096654e0",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → 3 * 10 ^ (-8) / (√(↑n : ℝ) * ((↑⌈Real.log (↑n : ℝ)⌉₊ : ℝ) + 8) ^ 2) ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+      "statement": "∃ (c : ℝ) (C : ℝ), 0 < c ∧ c < C ∧ ∀ (n : ℕ), 2 ≤ n → BddAbove (ContinuousWeightReluGramSqrtLaw.smallestEigenvalues ContinuousWeightReluGramSqrtLaw.unitClass n) ∧ c / (√↑n * Real.log ↑n ^ 2) ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.reluUnits n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.reluUnits n ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n ≤ C / (√↑n * Real.log ↑n ^ 2)",
+      "statement_sha256": "3f4338ac5168453893f1924d1c182821bb5ff6618d683753f3151b4e6539dfee",
+      "statement_typed": "∃ (c : ℝ) (C : ℝ), 0 < c ∧ c < C ∧ ∀ (n : ℕ), 2 ≤ n → BddAbove (ContinuousWeightReluGramSqrtLaw.smallestEigenvalues ContinuousWeightReluGramSqrtLaw.unitClass n) ∧ c / (√(↑n : ℝ) * Real.log (↑n : ℝ) ^ 2) ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum (ContinuousWeightReluGramSqrtLaw.boundedReluUnits n) n ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.reluUnits n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.reluUnits n ≤ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n ∧ ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n ≤ C / (√(↑n : ℝ) * Real.log (↑n : ℝ) ^ 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+      "statement": "∀ (U : ℕ → Set (ℝ → ℝ)), (U = fun (x : ℕ) => ContinuousWeightReluGramSqrtLaw.unitClass) ∨ (U = fun (x : ℕ) => ContinuousWeightReluGramSqrtLaw.reluUnits) ∨ U = ContinuousWeightReluGramSqrtLaw.boundedReluUnits → (∃ (e : ℕ → ℝ), Filter.Tendsto e Filter.atTop (nhds 0) ∧ ∀ (n : ℕ), 2 ≤ n → ContinuousWeightReluGramSqrtLaw.gramOptimum (U n) n = ↑n ^ (-(1 / 2)) * Real.log ↑n ^ (-2 + e n)) ∧ (∃ (d : ℕ → ℝ), Filter.Tendsto d Filter.atTop (nhds 0) ∧ ∀ (n : ℕ), 2 ≤ n → ContinuousWeightReluGramSqrtLaw.gramOptimum (U n) n = ↑n ^ (-(1 / 2) + d n)) ∧ Filter.Tendsto (fun (n : ℕ) => √↑n * ContinuousWeightReluGramSqrtLaw.gramOptimum (U n) n) Filter.atTop (nhds 0)",
+      "statement_sha256": "9479d34f9a1fb0ec8bb62cfc55e1c061c556bfc97f04d3462ed6412fbe4d4ec1",
+      "statement_typed": "∀ (U : ℕ → Set (ℝ → ℝ)), (U = fun (x : ℕ) => ContinuousWeightReluGramSqrtLaw.unitClass) ∨ (U = fun (x : ℕ) => ContinuousWeightReluGramSqrtLaw.reluUnits) ∨ U = ContinuousWeightReluGramSqrtLaw.boundedReluUnits → (∃ (e : ℕ → ℝ), Filter.Tendsto e Filter.atTop (nhds 0) ∧ ∀ (n : ℕ), 2 ≤ n → ContinuousWeightReluGramSqrtLaw.gramOptimum (U n) n = (↑n : ℝ) ^ (-(1 / 2)) * Real.log (↑n : ℝ) ^ (-2 + e n)) ∧ (∃ (d : ℕ → ℝ), Filter.Tendsto d Filter.atTop (nhds 0) ∧ ∀ (n : ℕ), 2 ≤ n → ContinuousWeightReluGramSqrtLaw.gramOptimum (U n) n = (↑n : ℝ) ^ (-(1 / 2) + d n)) ∧ Filter.Tendsto (fun (n : ℕ) => √(↑n : ℝ) * ContinuousWeightReluGramSqrtLaw.gramOptimum (U n) n) Filter.atTop (nhds 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+      "statement": "∀ (n : ℕ), Real.exp 100 ≤ ↑n → ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n ≤ 10 ^ 8 / (√↑n * Real.log ↑n ^ 2)",
+      "statement_sha256": "045a1fad95011187983f0cb020aa168d38d6ed5ea939ee41afb715692f1fa0df",
+      "statement_typed": "∀ (n : ℕ), Real.exp 100 ≤ (↑n : ℝ) → ContinuousWeightReluGramSqrtLaw.gramOptimum ContinuousWeightReluGramSqrtLaw.unitClass n ≤ 10 ^ 8 / (√(↑n : ℝ) * Real.log (↑n : ℝ) ^ 2)"
+    },
+    {
+      "name": "ContinuousWeightReluGramSqrtLaw.relu_mem_unitClass",
+      "statement": "∀ (b : ℝ), ContinuousWeightReluGramSqrtLaw.relu b ∈ ContinuousWeightReluGramSqrtLaw.unitClass",
+      "statement_sha256": "173049fd4a293dec4ac43e19279716262e9aef42f1308f0e9833408b8911ef9d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+      "statement": "∀ (n : ℕ), Real.exp 100 ≤ ↑n → ∀ (w : Fin n → ℝ), (∀ (i : Fin n), |w i| ≤ 1) → ∀ g ∈ ContinuousWeightReluGramSqrtLaw.unitClass, ∑ T : Finset (Fin n) with |↑T.card - ↑n / 2| ≤ √↑n, ContinuousWeightReluGramSqrtLaw.walsh g w T ^ 2 ≤ 3 / 4 * 10 ^ 8 / (√↑n * Real.log ↑n ^ 2)",
+      "statement_sha256": "b58cc14f3df73db9db63cc8ea2d4a43ffca137b5c95cd455aa41e276a89e123a",
+      "statement_typed": "∀ (n : ℕ), Real.exp 100 ≤ (↑n : ℝ) → ∀ (w : Fin n → ℝ), (∀ (i : Fin n), |w i| ≤ 1) → ∀ g ∈ ContinuousWeightReluGramSqrtLaw.unitClass, ∑ T : Finset (Fin n) with |(↑T.card : ℝ) - (↑n : ℝ) / 2| ≤ √(↑n : ℝ), ContinuousWeightReluGramSqrtLaw.walsh g w T ^ 2 ≤ 3 / 4 * 10 ^ 8 / (√(↑n : ℝ) * Real.log (↑n : ℝ) ^ 2)"
+    }
+  ]
+}

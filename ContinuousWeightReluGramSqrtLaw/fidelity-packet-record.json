@@ -1,0 +1,154 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "cdb3ec7709801d57f3ae95aaba5c1ea2a4c91468106a1fa9f7a1cbd08b72204f",
+    "lake-manifest.json": "714e7d61a190952954084edf9037127736585e1fc94721d344d397661cf57257",
+    "lakefile.toml": "5abface638faf41722006e71f23b0c1e245faefc8903067aa77cf246ef4bc6c1",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "988754b560f122c1bf6952f2ea3a70af10be3e85fe46566bd614ce9f514db716",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gramMatrix",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gramOptimum",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.minEigenvalue",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.unitClass",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ContinuousWeightReluGramSqrtLaw.walsh",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "ContinuousWeightReluGramSqrtLaw.gramMatrix_spectrum": "∃ (U : Set (ℝ → ℝ)) (n : ℕ) (Ω : Type) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (w : Ω → Fin n → ℝ) (g : Ω → ℝ → ℝ) (_ : ContinuousWeightReluGramSqrtLaw.IsNeuronLaw U P w g), True",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound": "∃ (n : ℕ) (_ : 2 ≤ n), True",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_order": "True",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate": "∃ (U : ℕ → Set (ℝ → ℝ)) (_ : (U = fun (x : ℕ) => ContinuousWeightReluGramSqrtLaw.unitClass) ∨ (U = fun (x : ℕ) => ContinuousWeightReluGramSqrtLaw.reluUnits) ∨ U = ContinuousWeightReluGramSqrtLaw.boundedReluUnits), True",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound": "∃ (n : ℕ) (_ : Real.exp 100 ≤ ↑n), True",
+      "ContinuousWeightReluGramSqrtLaw.relu_mem_unitClass": "∃ (b : ℝ), True",
+      "ContinuousWeightReluGramSqrtLaw.single_neuron_bound": "∃ (n : ℕ) (_ : Real.exp 100 ≤ ↑n) (w : Fin n → ℝ) (_ : ∀ (i : Fin n), |w i| ≤ 1) (g : ℝ → ℝ) (_ : g ∈ ContinuousWeightReluGramSqrtLaw.unitClass), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ContinuousWeightReluGramSqrtLaw.gramMatrix_spectrum": "1c374917450aac71eebeb7a5a977856f4ef4a6bd294d185b626db5b9cf0c9433",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound": "4a2739d98648df8bd3d1c517c5d29bd6821786070d0fb17551dceb27096654e0",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_order": "3f4338ac5168453893f1924d1c182821bb5ff6618d683753f3151b4e6539dfee",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate": "9479d34f9a1fb0ec8bb62cfc55e1c061c556bfc97f04d3462ed6412fbe4d4ec1",
+      "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound": "045a1fad95011187983f0cb020aa168d38d6ed5ea939ee41afb715692f1fa0df",
+      "ContinuousWeightReluGramSqrtLaw.relu_mem_unitClass": "173049fd4a293dec4ac43e19279716262e9aef42f1308f0e9833408b8911ef9d",
+      "ContinuousWeightReluGramSqrtLaw.single_neuron_bound": "b58cc14f3df73db9db63cc8ea2d4a43ffca137b5c95cd455aa41e276a89e123a"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ContinuousWeightReluGramSqrtLaw"
+}

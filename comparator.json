@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+    "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+    "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+    "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+    "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+    "ContinuousWeightReluGramSqrtLaw.gramMatrix_spectrum",
+    "ContinuousWeightReluGramSqrtLaw.relu_mem_unitClass"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

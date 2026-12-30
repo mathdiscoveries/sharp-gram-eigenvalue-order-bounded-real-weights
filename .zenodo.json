@@ -1,0 +1,42 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Sharp Gram eigenvalue order for bounded real weights",
+  "description": "Lean 4 formalization of the exact order of the supremum of the smallest eigenvalue of the population Gram matrix of a random ReLU neuron on the sign cube. The weights and bias may be dependent. The weight vector must be measurable and lie in [-1,1]^n almost surely. At each sign vector the output must be measurable up to a null set and have finite second moment. For every n >= 2 the optimum lies between two positive constant multiples of 1/(sqrt(n) (log n)^2). Lean proves 7 of 7 compared statements with no cited result as a hypothesis, using only the axioms propext, Classical.choice and Quot.sound. Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "ReLU neural networks",
+    "random features",
+    "Gram matrix",
+    "smallest eigenvalue",
+    "Walsh functions"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25785556",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/sharp-gram-eigenvalue-order-bounded-real-weights",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1090/S0002-9904-1945-08454-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

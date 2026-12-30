@@ -1,0 +1,677 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "12a6b45461b3a58edab3f37d58b1f9790efe22b5b87c45d3bdca32f01353a541",
+      "source_lines": 10,
+      "reader_sha256": "b53df17817e187879dd380c697684d6bc7a7222fae3d7cb7afa4bd4a89d57a71",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Defs.lean",
+      "source_sha256": "e248b741a30d5688f75e0ec0756b08d80f97452a3b8e88b0ad67a7d91669228b",
+      "source_lines": 116,
+      "reader_sha256": "e248b741a30d5688f75e0ec0756b08d80f97452a3b8e88b0ad67a7d91669228b",
+      "reader_lines": 116,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f5434f742af6cf166d8fda6c7c20b76e0b0168949a84e46d8952fb03c61c09d4",
+      "dossier_code_sha256": "42fc241d5a13ea92a05646b1776da859f11465eeb973ffcc907b4d4f842719f6",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Fourier.lean",
+      "source_sha256": "e0a5359f2469e8530a4592f152f60d0a8ea51595f7caec449391400f94781cfe",
+      "source_lines": 289,
+      "reader_sha256": "e0a5359f2469e8530a4592f152f60d0a8ea51595f7caec449391400f94781cfe",
+      "reader_lines": 289,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ad91be9bb6b81db6ce59f1f21a9b464e30a7f4b93fe0c1f8fbc78d075a7fd242",
+      "dossier_code_sha256": "39299c1249a446b61cfa2b6ef0ae112c65929cfff64dae9a8259de02a0072e20",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Interp.lean",
+      "source_sha256": "6f5905ee054535c63193ed495b3b71bdfbff64b686bec74eb7fd1009469846c8",
+      "source_lines": 229,
+      "reader_sha256": "6f5905ee054535c63193ed495b3b71bdfbff64b686bec74eb7fd1009469846c8",
+      "reader_lines": 229,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5f1654ba761d2733c1e0e727c888d4f0fd23f206143fc21f7826038ebb9b09d0",
+      "dossier_code_sha256": "2f0900299a92dc74f8d113f7ba8d32b307b0415c73fc4e602347613560b088a5",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          151,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Lower.lean",
+      "source_sha256": "703899c234f9a289adcd52278dd4ecc944d8d16b99ba03adb94e96cf7aa94419",
+      "source_lines": 356,
+      "reader_sha256": "703899c234f9a289adcd52278dd4ecc944d8d16b99ba03adb94e96cf7aa94419",
+      "reader_lines": 356,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e247daff54d4f880593ad22a7173b980b1bf7f8dbaba7d6ebaf59ad4c5ef2e43",
+      "dossier_code_sha256": "1c848038d2c09490c92c66a63bedd804091d658d41cb12890845fdfd4f732ebf",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Main.lean",
+      "source_sha256": "9abf34fe119c4baadbb573273f9cc932014cf0cc940136f74e650441df84c2da",
+      "source_lines": 131,
+      "reader_sha256": "9abf34fe119c4baadbb573273f9cc932014cf0cc940136f74e650441df84c2da",
+      "reader_lines": 131,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7e3a829d4e1d6c26a312cc856cacac003eb691080f1382904197a3ed6b6f0214",
+      "dossier_code_sha256": "a330a9362681453ef640e92642e8aa34851e8a03b251f8548b85489ac357fa16",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/MainSet.lean",
+      "source_sha256": "864e3ff08acbdf1f710966867882dca6805b0450c7f48a508210ec4971fb581f",
+      "source_lines": 412,
+      "reader_sha256": "864e3ff08acbdf1f710966867882dca6805b0450c7f48a508210ec4971fb581f",
+      "reader_lines": 412,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "179010dc84d403c15da03c8f8889b25a4de292327e5f6921e5e143d807b322e6",
+      "dossier_code_sha256": "40e175fa2ecf9a4f71318de55358413f647b386459f46aac1ed70a69ee6a4d2a",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "mod_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Occupation.lean",
+      "source_sha256": "3fe026d772b687813ca1e8efb62fd4b5ebffd726886002f4147a849673c86320",
+      "source_lines": 229,
+      "reader_sha256": "3fe026d772b687813ca1e8efb62fd4b5ebffd726886002f4147a849673c86320",
+      "reader_lines": 229,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4b2a23588d1c5d52e2fe287176218a0c250e7cd39ce15f3995e5f67afcbada59",
+      "dossier_code_sha256": "4ea780a502e3d8f86791793b7b4b10f3c77b1458c1e279e79b5e9a13b9aa4b47",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "mod_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/SmallValues.lean",
+      "source_sha256": "da171bdb8ab9066f59aab9d9cb6cbb702496fa8cfe0a6d9b4d220529849a7c13",
+      "source_lines": 268,
+      "reader_sha256": "da171bdb8ab9066f59aab9d9cb6cbb702496fa8cfe0a6d9b4d220529849a7c13",
+      "reader_lines": 268,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "df51ddc7138dcd8d5f7678b03c443475debacaa6f75888ea15ba18e7b5527dde",
+      "dossier_code_sha256": "c10c02cb6ebd78103ba83ebdcab2d3422d73e9803450a4059287c93ac849d46d",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Walsh.lean",
+      "source_sha256": "1d6c86ebb18d9e8a89e7fb97d74bae0af11500d2671fc11ee5fb325faa701334",
+      "source_lines": 314,
+      "reader_sha256": "1d6c86ebb18d9e8a89e7fb97d74bae0af11500d2671fc11ee5fb325faa701334",
+      "reader_lines": 314,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7de1631a1b737e5f6b763927f145ca132359e17f713d6b613d5617a7b635c8c1",
+      "dossier_code_sha256": "05ffa1790c546d5ce6fe6369bf479d149d20a037a37a9e6ddd7f1f8e2afeef25",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "mod_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/Window.lean",
+      "source_sha256": "0f3bc44d1a4cc195018991be67075fce9d8203b657836749d621283fe69a39e8",
+      "source_lines": 270,
+      "reader_sha256": "0f3bc44d1a4cc195018991be67075fce9d8203b657836749d621283fe69a39e8",
+      "reader_lines": 270,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1da3df818e2ae89d0e00aa449a34ddff6e1c368b0d74094d45369f9b8708e6cc",
+      "dossier_code_sha256": "2165a48585c0f680940d4d9c6d18e5e0a9e33a114b0076248b45af6292676729",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          33,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/fidelity-packet-record.json",
+      "source_sha256": "9c9b2e0aca7eaf6912f0ddf148d8ac292068988b2d019448fe03b1ad8c34f7eb",
+      "source_lines": 159,
+      "reader_sha256": "2ef191bd39f7585e632c9f6f26293a119cda8fa8d4166d86afc2a0732095e265",
+      "reader_lines": 154,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/fidelity.json",
+      "source_sha256": "11031ee7e0ee200fcb7d09ae951f4419f0b9669a65a432f18b4f35a6930354d5",
+      "source_lines": 340,
+      "reader_sha256": "3eff4a0a1274a1502692e016f3d917e1b3d8ffebdfb646f102de5fce2ee3ab5d",
+      "reader_lines": 322,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "ContinuousWeightReluGramSqrtLaw/receipt.json",
+      "source_sha256": "eae8c8857a153d6df50ca4ae240dad3569a995c6ec58050a95956ec52a5270fa",
+      "source_lines": 3383,
+      "reader_sha256": "d2aa5d2514730833a8982644b8a6597b6de025b6f5b1cd1efa766240bf913eea",
+      "reader_lines": 3065,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "4f3d0684148f69226acecddca2016ea536804b3f3d86268efd6fcf643c2c3831",
+      "source_lines": 153,
+      "reader_sha256": "cd96c3f5a2eaa06875875346d6b7e606071e32a290fd123462f88ebdcb44fc38",
+      "reader_lines": 155,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "82d5da2a313f8c42b3a89d8c0a4adb277afb41b9e9ebce5b575bde9a181087bf",
+      "source_lines": 299,
+      "reader_sha256": "5fa55e4df702879aea6c10e04659f76a6cc026037ce4f692a054418a941419bd",
+      "reader_lines": 299,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "2b23343afe1751be438ea95ca2f9c465b73221a51bc86b31d92be24a4cb59ca4",
+      "source_lines": 101,
+      "reader_sha256": "60d99762bce9e8416dd68d3e2d626856332d0622ebf6c6c1bc0ec4ee95f7db6c",
+      "reader_lines": 103,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

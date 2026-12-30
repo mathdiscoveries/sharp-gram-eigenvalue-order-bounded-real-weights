@@ -1,0 +1,322 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "2bed98b1fa267852dd92e523936e5a02330ce3c1cda328b2cfc25b018e0b5a40",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "stat-ml",
+  "scope": {
+    "axiom_reports": 286,
+    "specification_definitions": 13,
+    "compared_theorems": 7,
+    "supporting": 279,
+    "note": "ContinuousWeightReluGramSqrtLaw/Verify.lean issues 286 #print axioms queries covering the 7 compared theorems and 279 supporting theorems, lemmas, structure projections, and Sanity.lean checks (all depending only on propext, Classical.choice, and Quot.sound). The 13 specification definitions in Challenge.lean (16 declarations including generated structure helpers checked by the spec comparator) and 31 internal helper definitions in the trusted definition surface do not have standalone #print axioms queries, so not all public declarations are queried individually, though axioms of definitions referenced by those 286 theorems are captured transitively. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "Feed all sign vectors of length n to a random ReLU layer with weights in [-1,1] and form the Gram\n> matrix (average products of neuron outputs). How large can its smallest eigenvalue be over all\n> weight and bias laws? We prove the optimum is n^(-1/2)(log n)^(-2) up to constant factors. This\n> settles the self-posed conjecture with that power of log n, with no loglog loss. [Theorem context: For each class, consider joint laws with measurable weights, with the weight vector in [-1,1]^n and the activation in the class almost surely, and with each output measurable up to a null set and of finite second moment. There are constants 0 < c < C such that for every n >= 2 the set of smallest Gram eigenvalues for the class A is bounded above and c / (sqrt(n) (log n)^2) <= (optimum for ReLU units with |b| <= n) <= (optimum for all ReLU units) <= (optimum for the class A) <= C / (sqrt(n) (log n)^2).]",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+      "lean_statement_sha256": "3f4338ac5168453893f1924d1c182821bb5ff6618d683753f3151b4e6539dfee",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the backtranslation and kernel type of gram_optimum_order: there exist 0 < c < C such that for every n >= 2, smallestEigenvalues unitClass n is BddAbove and c / (sqrt n * (log n)^2) <= gramOptimum (boundedReluUnits n) n <= gramOptimum reluUnits n <= gramOptimum unitClass n <= C / (sqrt n * (log n)^2). Because c > 0, all three optima are strictly positive genuine suprema (ruling out sSup junk value 0), establishing the exact order n^(-1/2)(log n)^(-2) with no loglog loss; gram_optimum_rate part 1 also writes out the conjectured asymptotic law. No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "Every ReLU unit u ↦ max(0, u-b), b real, belongs to A.",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.relu_mem_unitClass",
+      "lean_statement_sha256": "173049fd4a293dec4ac43e19279716262e9aef42f1308f0e9833408b8911ef9d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the backtranslation and kernel type of relu_mem_unitClass: unconditional forall b : R, relu b in unitClass, where relu b = (u |-> max 0 (u - b)) and unitClass captures local absolute continuity on every bounded interval with derivative agreeing Lebesgue-a.e. with a function of total variation at most 1. No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "K_ν(x,y) = E_{(w,g)~ν}[ g(<w,x>) g(<w,y>) ], x,y in X (a real symmetric positive semidefinite\n> 2^n × 2^n matrix). λ_min is the smallest eigenvalue",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.gramMatrix_spectrum",
+      "lean_statement_sha256": "1c374917450aac71eebeb7a5a977856f4ef4a6bd294d185b626db5b9cf0c9433",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ContinuousWeightReluGramSqrtLaw.Sanity.gramMatrix_spectrum_nonvacuous",
+      "justification": "Matches the backtranslation and kernel type of gramMatrix_spectrum: for every U, n, and neuron law IsNeuronLaw U P w g, gramMatrix P w g is a Matrix (Cube n) (Cube n) R (2^n x 2^n) satisfying PosSemidef (which includes real symmetry IsHermitian and nonnegativity of the quadratic form), minEigenvalue (gramMatrix P w g) satisfies IsLeast (spectrum R (gramMatrix P w g)) (ruling out sInf junk value 0), and the Rayleigh characterization holds. No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "Clearly B_n^ReLU ≤ B_n. [Theorem context: For every n >= 2, the optimum for ReLU units with |b| <= n is at least 3e-8 / (sqrt(n) (ceil(log n) + 8)^2), and it is at most the optimum for the class A.]",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+      "lean_statement_sha256": "4a2739d98648df8bd3d1c517c5d29bd6821786070d0fb17551dceb27096654e0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ContinuousWeightReluGramSqrtLaw.Sanity.gram_optimum_lower_bound_nonvacuous",
+      "justification": "The second conjunct of gram_optimum_lower_bound (and the chain in gram_optimum_order) proves gramOptimum (boundedReluUnits n) n <= gramOptimum unitClass n for every n >= 2, matching the domain n >= 2 on which B_n^ReLU and B_n are defined in the source. Both suprema are strictly positive and finite for n >= 2 by gram_optimum_order. No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For every n ≥ 2, B_n ≥ B_n^ReLU ≥ 3·10^{-8} / ( √n · (⌈ln n⌉ + 8)² ). [Theorem context: For every n >= 2, the optimum for ReLU units with |b| <= n is at least 3e-8 / (sqrt(n) (ceil(log n) + 8)^2), and it is at most the optimum for the class A.]",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+      "lean_statement_sha256": "4a2739d98648df8bd3d1c517c5d29bd6821786070d0fb17551dceb27096654e0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ContinuousWeightReluGramSqrtLaw.Sanity.gram_optimum_lower_bound_nonvacuous",
+      "justification": "Matches the backtranslation and kernel type of gram_optimum_lower_bound verbatim: for every n >= 2, 3 * 10^(-8) / (sqrt n * (ceil(log n) + 8)^2) <= gramOptimum (boundedReluUnits n) n <= gramOptimum unitClass n. For n >= 2, log n > 0 so Nat.ceil (Real.log n) agrees with the integer ceiling, no division/log/sqrt junk values trigger, and strict positivity rules out sSup junk value 0. No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For every n ≥ e^{100}, B_n ≤ 10^{8} / ( √n · (ln n)² ).",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+      "lean_statement_sha256": "045a1fad95011187983f0cb020aa168d38d6ed5ea939ee41afb715692f1fa0df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ContinuousWeightReluGramSqrtLaw.Sanity.gram_optimum_upper_bound_nonvacuous",
+      "justification": "Matches the backtranslation and kernel type of gram_optimum_upper_bound verbatim: for every n with Real.exp 100 <= n, gramOptimum unitClass n <= 10^8 / (sqrt n * (log n)^2). The standalone sSup caveat noted in the backtranslation is resolved by gram_optimum_order, which proves BddAbove (smallestEigenvalues unitClass n) and a strictly positive lower bound for every n >= 2, so gramOptimum unitClass n is a true finite supremum bounding every admissible law. No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "For every n ≥ e^{100}, every w in [-1,1]^n and every g in A,\n> Σ_{T : | |T| - n/2 | ≤ √n} ĝ_w(T)² ≤ (3/4) · 10^{8} / ( √n · (ln n)² ).",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+      "lean_statement_sha256": "b58cc14f3df73db9db63cc8ea2d4a43ffca137b5c95cd455aa41e276a89e123a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ContinuousWeightReluGramSqrtLaw.Sanity.single_neuron_bound_nonvacuous",
+      "justification": "Matches the backtranslation and kernel type of single_neuron_bound verbatim: for every n with Real.exp 100 <= n, every w : Fin n -> R with forall i, |w i| <= 1, and every g in unitClass, the sum of (walsh g w T)^2 over T : Finset (Fin n) satisfying |(T.card : R) - (n : R) / 2| <= sqrt n is at most (3 / 4) * 10^8 / (sqrt n * (log n)^2). All subtraction and division are in R with strictly positive denominators for n >= e^100. No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "There are absolute constants 0 < c < C with c ≤ √n (log n)² B_n ≤ C for all n ≥ 2, and the same\n> holds for B_n^ReLU. [Theorem context: For each class, consider joint laws with measurable weights, with the weight vector in [-1,1]^n and the activation in the class almost surely, and with each output measurable up to a null set and of finite second moment. There are constants 0 < c < C such that for every n >= 2 the set of smallest Gram eigenvalues for the class A is bounded above and c / (sqrt(n) (log n)^2) <= (optimum for ReLU units with |b| <= n) <= (optimum for all ReLU units) <= (optimum for the class A) <= C / (sqrt(n) (log n)^2).]",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+      "lean_statement_sha256": "3f4338ac5168453893f1924d1c182821bb5ff6618d683753f3151b4e6539dfee",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the backtranslation and kernel type of gram_optimum_order: existence of 0 < c < C such that for all n >= 2, BddAbove (smallestEigenvalues unitClass n) and c / (sqrt n * (log n)^2) <= gramOptimum (boundedReluUnits n) n <= gramOptimum reluUnits n <= gramOptimum unitClass n <= C / (sqrt n * (log n)^2). Since sqrt n * (log n)^2 > 0 for every n >= 2, multiplying through gives the exact equivalent form c <= sqrt n * (log n)^2 * B_n <= C and the same for B_n^ReLU (and reluUnits). No cited theorem is taken as a premise."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "1. B_n = n^{-1/2} (log n)^{-2+o(1)}, so the conjectured law holds, and in the stronger form without\n> any loglog factor; 2. B_n = n^{-1/2+o(1)}; 3. √n · B_n → 0.",
+      "lean_theorem": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+      "lean_statement_sha256": "9479d34f9a1fb0ec8bb62cfc55e1c061c556bfc97f04d3462ed6412fbe4d4ec1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ContinuousWeightReluGramSqrtLaw.Sanity.gram_optimum_rate_nonvacuous",
+      "justification": "Matches the backtranslation and kernel type of gram_optimum_rate: for U equal to constant unitClass, constant reluUnits, or boundedReluUnits, proves (1) existence of e -> 0 with gramOptimum (U n) n = n^(-1/2) * (log n)^(-2 + e n) for all n >= 2, (2) existence of d -> 0 with gramOptimum (U n) n = n^(-1/2 + d n) for all n >= 2, and (3) sqrt n * gramOptimum (U n) n -> 0 as n -> infinity. Together with gram_optimum_order (C8), this establishes the conjectured law in the stronger form without any loglog factor. No cited theorem is taken as a premise."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gramMatrix",
+      "kind": "junk_value_api",
+      "justification": "MeasureTheory.integral returns 0 on non-integrable functions, but every theorem using gramMatrix assumes IsNeuronLaw U P w g, under which IsNeuronLaw.integrable_mul proves every entry integrand is Integrable."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gramOptimum",
+      "kind": "junk_value_api",
+      "justification": "sSup on R returns 0 if the set is empty or unbounded above, but for every n >= 2 gram_optimum_order proves BddAbove (smallestEigenvalues unitClass n) (hence also for subsets reluUnits and boundedReluUnits n) and a strictly positive lower bound, ruling out the junk value 0."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+      "kind": "division_operator",
+      "justification": "Kernel type confirms real division (HDiv.hDiv at Real), and under the hypothesis 2 <= n we have sqrt n > 0 and (ceil(Real.log n) + 8)^2 >= 81 > 0, so the denominator is strictly positive."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound",
+      "kind": "junk_value_api",
+      "justification": "Under the hypothesis 2 <= n, (n : R) >= 2 > 1, so Real.log n >= Real.log 2 > 0, Real.sqrt n > 0, and Nat.ceil (Real.log n) agrees with the integer ceiling without triggering junk values."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+      "kind": "division_operator",
+      "justification": "Kernel type confirms real division (HDiv.hDiv at Real), and for every n >= 2 the denominator sqrt n * Real.log n ^ 2 is strictly positive."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_order",
+      "kind": "junk_value_api",
+      "justification": "Under 2 <= n, (n : R) >= 2 > 1, so Real.log n > 0 and Real.sqrt n > 0 without hitting domain boundary junk values."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+      "kind": "division_operator",
+      "justification": "Kernel type confirms real division (HDiv.hDiv at Real) in -(1 / 2) : R, where the denominator 2 is nonzero."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_rate",
+      "kind": "junk_value_api",
+      "justification": "Parts 1 and 2 assume 2 <= n, giving n > 1 and Real.log n > 0 (and Real.log n != 1 by log_natCast_ne_one), so Real.log, Real.sqrt, and Real.rpow avoid junk values; part 3 evaluates Real.sqrt on nonnegative natural casts and takes Filter.atTop."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+      "kind": "division_operator",
+      "justification": "Kernel type confirms real division (HDiv.hDiv at Real), and under Real.exp 100 <= n the denominator sqrt n * Real.log n ^ 2 is strictly positive."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound",
+      "kind": "junk_value_api",
+      "justification": "Under Real.exp 100 <= n, (n : R) >= e^100 > 1, so Real.log n >= 100 > 0 and Real.sqrt n > 0 without triggering junk values."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.minEigenvalue",
+      "kind": "junk_value_api",
+      "justification": "sInf on R returns 0 if the set is empty or unbounded below, but gramMatrix_spectrum proves IsLeast (spectrum R (gramMatrix P w g)) (minEigenvalue (gramMatrix P w g)) for every IsNeuronLaw, certifying nonemptiness and lower boundedness."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+      "kind": "division_operator",
+      "justification": "Kernel type confirms real division (HDiv.hDiv at Real) in n / 2, 3 / 4, and division by sqrt n * Real.log n ^ 2, all with strictly positive denominators under Real.exp 100 <= n."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+      "kind": "junk_value_api",
+      "justification": "Under Real.exp 100 <= n, (n : R) >= e^100 > 1, so Real.log n >= 100 > 0 and Real.sqrt n > 0 without triggering junk values."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.single_neuron_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive: the kernel type in receipt.json is abs (instHSub.hSub T.card.cast (instHDiv.hDiv n.cast 2)), confirming subtraction is in R rather than truncated Nat subtraction."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.unitClass",
+      "kind": "junk_value_api",
+      "justification": "deriv g returns 0 at points where g is not differentiable, but unitClass requires local absolute continuity on every bounded interval, which ensures differentiability Lebesgue-a.e., so the null set of non-differentiability points cannot affect deriv g =ᵐ[volume] h."
+    },
+    {
+      "declaration": "ContinuousWeightReluGramSqrtLaw.walsh",
+      "kind": "division_operator",
+      "justification": "Kernel type confirms real inversion (Inv.inv at Real) of (2 ^ n : R), which is at least 1 and nonzero for every n : N."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.reluUnits",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (family of shifted ReLU units u ↦ max(0, u - b), b ∈ ℝ, where ReLU is from V. Nair and G. E. Hinton, \"Rectified Linear Units Improve Restricted Boltzmann Machines\", Proceedings of the 27th International Conference on Machine Learning (ICML 2010), pp. 807-814); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Set of all functions g : ℝ → ℝ equal to relu b for some unconstrained real bias b : ℝ."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.relu",
+      "discipline": "stat-ml",
+      "canonical_reference": "V. Nair and G. E. Hinton, \"Rectified Linear Units Improve Restricted Boltzmann Machines\", Proceedings of the 27th International Conference on Machine Learning (ICML 2010), pp. 807-814; stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any real bias b : ℝ and real input u : ℝ, returns max 0 (u - b) in ℝ, with no preconditions on b or u."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.boundedReluUnits",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (restricted ReLU unit class with bias |b| ≤ n); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any natural number n : ℕ, the set of functions g : ℝ → ℝ equal to relu b for some b : ℝ satisfying |b| ≤ (n : ℝ). The definition assumes nothing about n (at n = 0 it permits only b = 0; lower bounds such as 2 ≤ n are assumed in gram_optimum_lower_bound and gram_optimum_order)."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.gramOptimum",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (extremal quantities B_n and B_n^ReLU, supremum of smallest Gram eigenvalues over admissible neuron laws); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any U : Set (ℝ → ℝ) and n : ℕ, defines gramOptimum U n as sSup (smallestEigenvalues U n) in ℝ. The definition imposes no hypothesis on U or n, and in Mathlib sSup on ℝ returns 0 if the set is empty or not bounded above; for 2 ≤ n and the activation classes treated in gram_optimum_order, that theorem proves BddAbove and a strictly positive lower bound."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.smallestEigenvalues",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (set of smallest Gram eigenvalues achieved by admissible neuron laws for activation class U and dimension n); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any U : Set (ℝ → ℝ) and n : ℕ, the set of real numbers lam equal to minEigenvalue (gramMatrix P w g) for some Ω : Type, MeasurableSpace Ω, measure P : Measure Ω, w : Ω → Fin n → ℝ, and g : Ω → ℝ → ℝ satisfying IsNeuronLaw U P w g. The definition assumes nothing about U or n. For 2 ≤ n and the activation classes treated in gram_optimum_order, that theorem proves upper boundedness and nonemptiness; for an arbitrary U neither need hold."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.gramMatrix",
+      "discipline": "stat-ml",
+      "canonical_reference": "R. A. Horn and C. R. Johnson, Matrix Analysis (Cambridge University Press, 1985), Section 7.2 (Gram matrices), and A. Rahimi and B. Recht, \"Random Features for Large-Scale Kernel Machines\", Advances in Neural Information Processing Systems 20 (NeurIPS 2007), Section 2; stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Constructs the Matrix (Cube n) (Cube n) ℝ whose (x, y) entry is the Bochner integral ∫ ω, g ω (dot (w ω) x) * g ω (dot (w ω) y) ∂P. The definition itself imposes no probability, measurability, or integrability hypothesis on P, w, or g, and in Mathlib the Bochner integral returns 0 for non-integrable integrands; integrability and positive semidefiniteness are proved under IsNeuronLaw in IsNeuronLaw.integrable_mul and gramMatrix_spectrum."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.dot",
+      "discipline": "stat-ml",
+      "canonical_reference": "R. A. Horn and C. R. Johnson, Matrix Analysis (Cambridge University Press, 1985), Section 0.6 (Euclidean inner product); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the finite sum ∑ i : Fin n, w i * sgn (x i) in ℝ for any n : ℕ, w : Fin n → ℝ, and x : Cube n. The definition imposes no bound on w and no lower bound on n (at n = 0 the empty sum equals 0; bounds such as |w i| ≤ 1 and Real.exp 100 ≤ n are assumed in single_neuron_bound)."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.sgn",
+      "discipline": "stat-ml",
+      "canonical_reference": "R. de Wolf, \"A Brief Introduction to Fourier Analysis on the Boolean Cube\", Theory of Computing, Graduate Surveys 1 (2008), Section 2 (identification of Boolean coordinates with {-1, 1}); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps b : Bool to 1 in ℝ when b = true and to -1 in ℝ when b = false, with no preconditions."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.Cube",
+      "discipline": "stat-ml",
+      "canonical_reference": "R. de Wolf, \"A Brief Introduction to Fourier Analysis on the Boolean Cube\", Theory of Computing, Graduate Surveys 1 (2008), Section 2; stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Cube n as the function type Fin n → Bool for any n : ℕ, with no hypothesis on n (including n = 0, where Fin 0 → Bool has cardinality 1; lower bounds such as 2 ≤ n are assumed in gram_optimum_order)."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.minEigenvalue",
+      "discipline": "stat-ml",
+      "canonical_reference": "R. A. Horn and C. R. Johnson, Matrix Analysis (Cambridge University Press, 1985), Section 1.1 and Section 4.2 (smallest eigenvalue and Rayleigh-Ritz characterization); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines minEigenvalue K as sInf (spectrum ℝ K) in ℝ for any K : Matrix (Cube n) (Cube n) ℝ. The definition imposes no symmetry or positive-semidefiniteness assumption on K, and in Mathlib sInf on ℝ returns 0 if spectrum ℝ K is empty or unbounded below; for Gram matrices satisfying IsNeuronLaw, gramMatrix_spectrum proves that minEigenvalue K is the least element of spectrum ℝ K."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.IsNeuronLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (admissible joint probability law ν of weights in [-1, 1]^n and activation in U with square-integrable outputs on the sign cube); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Proposition structure on U : Set (ℝ → ℝ), n : ℕ, Ω : Type, MeasurableSpace Ω, P : Measure Ω, w : Ω → Fin n → ℝ, and g : Ω → ℝ → ℝ requiring IsProbabilityMeasure P, Measurable w, ∀ᵐ ω ∂P, ∀ i, |w ω i| ≤ 1, ∀ᵐ ω ∂P, g ω ∈ U, and ∀ x : Cube n, MemLp (fun ω => g ω (dot (w ω) x)) 2 P. The structure imposes no restriction on U or n (n = 0 is allowed) and permits arbitrary joint dependence between w and g."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.unitClass",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (class A of locally absolutely continuous activations with derivative agreeing a.e. with a function of total variation at most 1, using local absolute continuity and bounded variation as in G. B. Folland, Real Analysis: Modern Techniques and Their Applications, 2nd ed., Wiley, 1999, Section 3.5); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Set of functions g : ℝ → ℝ satisfying AbsolutelyContinuousOnInterval g a b for all a, b : ℝ together with existence of h : ℝ → ℝ such that eVariationOn h Set.univ ≤ 1 and deriv g =ᵐ[volume] h. The definition bounds only the total variation of h rather than |h| or |g|; deriv g takes the default value 0 where g is not differentiable, which occurs on a Lebesgue-null set under local absolute continuity and does not affect almost-everywhere equality with h."
+    },
+    {
+      "decl": "ContinuousWeightReluGramSqrtLaw.walsh",
+      "discipline": "stat-ml",
+      "canonical_reference": "R. de Wolf, \"A Brief Introduction to Fourier Analysis on the Boolean Cube\", Theory of Computing, Graduate Surveys 1 (2008), Section 2 (Fourier/Walsh coefficients on the Boolean cube); stated in this write-up, Definitions.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any n : ℕ, g : ℝ → ℝ, w : Fin n → ℝ, and T : Finset (Fin n), computes (2 ^ n : ℝ)⁻¹ * ∑ x : Cube n, g (dot w x) * ∏ i ∈ T, sgn (x i) in ℝ. The definition imposes no hypothesis on n, g, w, or T (for every n : ℕ the denominator 2 ^ n is nonzero, and when T is empty the product equals 1; bounds on n, w, and g are assumed in single_neuron_bound)."
+    }
+  ]
+}

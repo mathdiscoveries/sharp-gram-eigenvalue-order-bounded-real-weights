@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp Gram eigenvalue order for bounded real weights"
+  description: "A random neuron has a measurable weight vector in [-1,1]^n almost surely and an activation that may depend on the weights. At each sign vector the output must be measurable up to a null set and have finite second moment. Its population Gram matrix on the sign cube {-1,1}^n has as entries the expected products of the outputs at two sign vectors. We determine the order of the largest possible smallest eigenvalue: for every n >= 2 it lies between two positive constant multiples of 1/(sqrt(n) (log n)^2). This holds for ReLU units with bias at most n in absolute value, for all ReLU units, and for the absolutely continuous activations whose derivative agrees almost everywhere with a function of total variation at most 1. The lower bound has the constant 3e-8 with ceil(log n) + 8 in place of log n, and for n >= e^100 the upper bound has the constant 1e8. Lean proves 7 of 7 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/sharp-gram-eigenvalue-order-bounded-real-weights"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.PR", "math.CA"]
+  msc2020: ["68T07", "42C10", "60E10"]
+
+sources:
+  - title: "Sharp Gram eigenvalue order for bounded real weights"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25785556"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25785556"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The theorem gram_optimum_order formalizes the companion paper’s result on the order of the supremum of the smallest Gram eigenvalue. The theorems gram_optimum_lower_bound, gram_optimum_upper_bound and single_neuron_bound formalize Theorems 4, 6 and 5 of the companion paper, respectively, corresponding to parts (a), (b) and (c) of sources/target.md. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sharp-gram-eigenvalue-order-bounded-real-weights."
+  - title: "Tight Worst-Case Bounds for the Smallest Eigenvalue of ReLU NTK Gram Matrices"
+    authors:
+      - "Zhao Song"
+    id: "https://arxiv.org/abs/2608.03368"
+    type: paper
+    location: "arXiv:2608.03368, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Tight worst-case bounds for the ReLU derivative Gram matrix of unit vectors under one Gaussian direction law."
+  - title: "Dimension-Free Rank Lifting from Random Hyperplane Arrangements"
+    authors:
+      - "Luca Becchetti"
+      - "Matteo Russo"
+      - "Ruben Skorupinski"
+    id: "https://arxiv.org/abs/2609.39855"
+    type: paper
+    location: "arXiv:2609.39855, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Width that gives full row rank for random features with Gaussian weights and angularly separated data."
+  - title: "Tight Bounds on the Smallest Eigenvalue of the Neural Tangent Kernel for Deep ReLU Networks"
+    authors:
+      - "Quynh Nguyen"
+      - "Marco Mondelli"
+      - "Guido Montúfar"
+    id: "https://arxiv.org/abs/2012.11654"
+    type: paper
+    location: "arXiv:2012.11654, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bounds on the smallest eigenvalue of neural tangent kernel matrices of deep ReLU networks."
+  - title: "Bounds for the smallest eigenvalue of the NTK for arbitrary spherical data of arbitrary dimension"
+    authors:
+      - "Kedar Karhadkar"
+      - "Michael Murray"
+      - "Guido Montúfar"
+    id: "https://arxiv.org/abs/2405.14630"
+    type: paper
+    location: "arXiv:2405.14630, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bounds on the smallest eigenvalue of the neural tangent kernel in terms of the collinearity of the data."
+  - title: "A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions"
+    authors:
+      - "Xuan Fang"
+      - "Tianyu Wang"
+    id: "https://arxiv.org/abs/2608.27908"
+    type: paper
+    location: "arXiv:2608.27908, Theorem 4"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lower bound on the Fourier weight of linear threshold functions on degrees zero and one combined."
+  - title: "Biased halfspaces, noise sensitivity, and local Chernoff inequalities"
+    authors:
+      - "Nathan Keller"
+      - "Ohad Klein"
+    id: "https://arxiv.org/abs/1710.07429"
+    type: paper
+    location: "arXiv:1710.07429, Theorem 1.3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Fourier weight at a fixed degree of biased halfspaces with low influences."
+  - title: "Limits on representing Boolean functions by linear combinations of simple functions: thresholds, ReLUs, and low-degree polynomials"
+    authors:
+      - "R. Ryan Williams"
+    id: "https://arxiv.org/abs/1802.09121"
+    type: paper
+    location: "arXiv:1802.09121, Theorem 1.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lower bounds for exact sparse representations of Boolean functions by thresholds, ReLUs and low-degree polynomials."
+  - title: "Lower bounds over Boolean inputs for deep neural networks with ReLU gates"
+    authors:
+      - "Anirbit Mukherjee"
+      - "Amitabh Basu"
+    id: "https://arxiv.org/abs/1711.03073"
+    type: paper
+    location: "arXiv:1711.03073, Theorems 2.4 and 2.5"
+    relationship: background
+    author_endorsement: n/a
+    note: "Size lower bounds for circuits with ReLU gates on Boolean inputs."
+  - title: "On the Power and Limitations of Random Features for Understanding Neural Networks"
+    authors:
+      - "Gilad Yehudai"
+      - "Ohad Shamir"
+    id: "https://arxiv.org/abs/1904.00687"
+    type: paper
+    location: "arXiv:1904.00687, Theorem 4.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Limits of random features for learning one ReLU neuron under Gaussian inputs."
+  - title: "Generalization error of random features and kernel methods: hypercontractivity and kernel matrix concentration"
+    authors:
+      - "Song Mei"
+      - "Theodor Misiakiewicz"
+      - "Andrea Montanari"
+    id: "https://arxiv.org/abs/2101.10588"
+    type: paper
+    location: "arXiv:2101.10588, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Generalization error of random features ridge regression under spectral and hypercontractivity assumptions."
+  - title: "Hardness of Learning Fixed Parities with Neural Networks"
+    authors:
+      - "Itamar Shoshani"
+      - "Ohad Shamir"
+    id: "https://arxiv.org/abs/2501.00817"
+    type: paper
+    location: "arXiv:2501.00817, Theorem 3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Shoshani and Shamir average the square of a halfspace coefficient at a fixed set of size at least two over standard Gaussian weights. They bound this average by a quantity that decays exponentially in the size of the set."
+  - title: "Neural Networks with Sparse Activation Induced by Large Bias: Tighter Analysis with Bias-Generalized NTK"
+    authors:
+      - "Hongru Yang"
+      - "Ziyu Jiang"
+      - "Ruizhe Zhang"
+      - "Yingbin Liang"
+      - "Zhangyang Wang"
+    id: "https://arxiv.org/abs/2301.00327"
+    type: paper
+    location: "arXiv:2301.00327, Theorem 3.12"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lower bound for the derivative kernel with one fixed bias and Gaussian weights on a region of vectors, through the separation of the data up to sign."
+  - title: "A Function-Space Dichotomy for Compositional Learning: Exponential Sub-Optimality of the Neural Tangent Kernel"
+    authors:
+      - "Arkaprabha Ganguli"
+      - "Emil Constantinescu"
+    id: "https://arxiv.org/abs/2607.06382"
+    type: paper
+    location: "arXiv:2607.06382, Proposition 10"
+    relationship: background
+    author_endorsement: n/a
+    note: "Proposition 10 reports a sample lower bound for learning a fixed-degree parity with the neural tangent kernel. Its Step G2 bounds worst-case risk over a ball. Substituting the norm of one parity as the radius does not by itself bound the risk at that parity."
+  - title: "On the Approximation Power of Two-Layer Networks of Random ReLUs"
+    authors:
+      - "Daniel Hsu"
+      - "Clayton Sanford"
+      - "Rocco A. Servedio"
+      - "Emmanouil V. Vlatakis-Gkaragkounis"
+    id: "https://arxiv.org/abs/2102.02336"
+    type: paper
+    location: "arXiv:2102.02336, Theorem 10"
+    relationship: background
+    author_endorsement: n/a
+    note: "For every feature law in a symmetric class some Lipschitz function needs many random ReLU units."
+  - title: "A Fine-Grained Spectral Perspective on Neural Networks"
+    authors:
+      - "Greg Yang"
+      - "Hadi Salman"
+    id: "https://arxiv.org/abs/1907.10599"
+    type: paper
+    location: "arXiv:1907.10599, Theorem 3.2"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 3.2 diagonalizes the conjugate and neural tangent kernels of multilayer perceptrons on the sign cube by the parity functions. The second part of Lemma 3 in sources/proof.md carries this over to the unnormalized Gram matrix of a law that is invariant under coordinate sign changes, and Section 3 there uses it for the lower bound. Lean proves this step by an argument of its own and does not state that the parity functions are eigenvectors: sum_signs_quadratic gives the diagonal form of the quadratic form summed over all coordinate sign changes, and exists_mem_smallestEigenvalues draws from it the lower bound on a smallest eigenvalue that gram_optimum_lower_bound uses."
+  - title: "Effect of Activation Functions on the Training of Overparametrized Neural Nets"
+    authors:
+      - "Abhishek Panigrahi"
+      - "Abhishek Shetty"
+      - "Navin Goyal"
+    id: "https://arxiv.org/abs/1908.05660"
+    type: paper
+    location: "arXiv:1908.05660, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Dependence of the least eigenvalue of the training Gram matrix on the activation."
+  - title: "On the Equivalence between Kernel Quadrature Rules and Random Feature Expansions"
+    authors:
+      - "Francis Bach"
+    id: "https://arxiv.org/abs/1502.06800"
+    type: paper
+    location: "arXiv:1502.06800, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Optimized laws of random features for approximation."
+  - title: "Small Ball Probability, Inverse Theorems, and Applications"
+    authors:
+      - "Hoi H. Nguyen"
+      - "Van H. Vu"
+    id: "https://arxiv.org/abs/1301.0019"
+    type: paper
+    location: "arXiv:1301.0019, Theorem 1.2"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Survey of small ball probabilities, with the theorem of Erdős and the Fourier method of Halász. Theorem 1.2 states and proves the bound of Erdős for signed sums. Section 6 of the companion paper uses the same antichain argument for half-open intervals in its elementary comparison of order n^(-1/2). That comparison is a written argument outside the 7 compared statements, and Lean does not prove it. For the finiteness of the optimum in gram_optimum_order, Lean uses le_of_mem_smallestEigenvalues instead, which bounds every smallest eigenvalue for the class A by 2^n (2n)^2 for n >= 2."
+  - title: "On a lemma of Littlewood and Offord"
+    authors:
+      - "Paul Erdős"
+    id: "https://doi.org/10.1090/S0002-9904-1945-08454-7"
+    type: paper
+    location: "Bulletin of the American Mathematical Society 51 (1945), 898-902"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The concentration bound for signed sums, as quoted in Nguyen and Vu, Theorem 1.2. The original was not read. Section 6 of the companion paper uses the bound for half-open intervals in its elementary comparison of order n^(-1/2). That comparison is a written argument outside the 7 compared statements, and Lean does not prove it."
+  - title: "An observation on the Turán-Nazarov inequality"
+    authors:
+      - "Omer Friedland"
+      - "Yosef Yomdin"
+    id: "https://arxiv.org/abs/1107.0039"
+    type: paper
+    location: "arXiv:1107.0039, Theorem 1.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Statement of the Turán-Nazarov inequality, to which the lemma on small values is compared."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "ContinuousWeightReluGramSqrtLaw"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "ContinuousWeightReluGramSqrtLaw/Verify.lean"
+  sanity_file: "ContinuousWeightReluGramSqrtLaw/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 7
+  # These are the nine claims C1 to C9 of the statement audit, listed in the file
+  # ContinuousWeightReluGramSqrtLaw/fidelity.json. The seven compared theorems
+  # state them. The paper counts 15 tracked claims, 7 of them compared.
+  exact_claims: 9
+  total_claims: 9
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 7 compared statements are proved in Lean 4 under their stated hypotheses, with no cited result as a hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean 4 v4.35.0 and Mathlib v4.35.0 check the proofs, and Verify.lean prints the axioms of all 7 compared theorems and of the other public theorems of the library."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library; Challenge.lean retains Palomar Comparator sorry placeholders, and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission)."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on compared statements. A law of a random neuron is given by a random pair (w, g) on a probability space, and the sign cube is the type of functions from Fin n to Bool. The Lean proof uses other constants and other auxiliary laws than the written proof in some steps; sources/lean-proof.md lists them."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "ContinuousWeightReluGramSqrtLaw"
+  theorems:
+    - name: "gram_optimum_order"
+      informal: "For each class, consider joint laws with measurable weights, with the weight vector in [-1,1]^n and the activation in the class almost surely, and with each output measurable up to a null set and of finite second moment. There are constants 0 < c < C such that for every n >= 2 the set of smallest Gram eigenvalues for the class A is bounded above and c / (sqrt(n) (log n)^2) <= (optimum for ReLU units with |b| <= n) <= (optimum for all ReLU units) <= (optimum for the class A) <= C / (sqrt(n) (log n)^2)."
+    - name: "gram_optimum_lower_bound"
+      informal: "For every n >= 2, the optimum for ReLU units with |b| <= n is at least 3e-8 / (sqrt(n) (ceil(log n) + 8)^2), and it is at most the optimum for the class A."
+    - name: "gram_optimum_upper_bound"
+      informal: "For every natural number n >= e^100, the optimum for the class A is at most 1e8 / (sqrt(n) (log n)^2)."
+    - name: "single_neuron_bound"
+      informal: "For every natural number n >= e^100, every w in [-1,1]^n and every g in the class A, the sum of the squared Walsh coefficients of x -> g(<w,x>) over the sets T with | |T| - n/2 | <= sqrt(n) is at most (3/4) 1e8 / (sqrt(n) (log n)^2)."
+    - name: "gram_optimum_rate"
+      informal: "Let B n be the optimum for the class A, for all ReLU units, or for the ReLU units with |b| <= n. Then there is a sequence e n -> 0 with B n = n^(-1/2) (log n)^(-2 + e n) for all n >= 2, there is a sequence d n -> 0 with B n = n^(-1/2 + d n) for all n >= 2, and sqrt(n) B n -> 0."
+    - name: "gramMatrix_spectrum"
+      informal: "For every law of a random neuron with weights in [-1,1]^n and finite second moments of the outputs, with activation in any class U, the Gram matrix is positive semidefinite (so symmetric), minEigenvalue is the least element of its real spectrum, and lam <= minEigenvalue holds exactly when lam times the sum of c_x^2 is at most the quadratic form of the Gram matrix at c, for every real vector c."
+    - name: "relu_mem_unitClass"
+      informal: "For every real b, the unit u -> max(0, u - b) belongs to the class A: it is absolutely continuous on every bounded interval, and its derivative agrees almost everywhere with a function of total variation at most 1."

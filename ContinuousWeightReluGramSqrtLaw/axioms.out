@@ -1,0 +1,362 @@
+'ContinuousWeightReluGramSqrtLaw.gram_optimum_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gram_optimum_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gram_optimum_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.single_neuron_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gram_optimum_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gramMatrix_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.relu_mem_unitClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.card_mul_minEigenvalue_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.integrable_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.integrable_walsh_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.minEigenvalue_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.quadratic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.unit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.IsNeuronLaw.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.coin_isNeuronLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.dot_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.dot_value_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.gramMatrix_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.gramMatrix_coin_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.gramMatrix_spectrum_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.gramOptimum_relu_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.gramOptimum_relu_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.gram_optimum_lower_bound_nonvacuous' does not depend on any axioms
+'ContinuousWeightReluGramSqrtLaw.Sanity.gram_optimum_rate_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.gram_optimum_upper_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.half_mem_smallestEigenvalues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.id_not_isNeuronLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.id_not_mem_reluUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.minEigenvalue_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.minEigenvalue_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.minEigenvalue_diagonal_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.neg_one_not_mem_smallestEigenvalues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.relu_mem_boundedReluUnits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.relu_mem_reluUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.relu_not_mem_boundedReluUnits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.relu_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.relu_value_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.relu_zero_mem_unitClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.sgn_false_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.sgn_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.single_neuron_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.smallestEigenvalues_le_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.step_not_mem_unitClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.two_relu_not_mem_unitClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.walsh_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.walsh_value_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.Sanity.weight_two_not_isNeuronLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_cutBias_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_dot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_iteratedDeriv_cos_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_iteratedDeriv_psi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_kern_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_pairProd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_psi_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_relu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_sin_nat_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_sum_mult_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_trigProd_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_trigProd_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_walsh_relu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_walsh_relu_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.abs_walsh_relu_le_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.absolutelyContinuous_comp_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.bandWeight_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.bandWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.bandWeight_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.bddAbove_smallestEigenvalues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.boundedReluUnits_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.card_window_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.chi_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.chi_eq_prod_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.chi_signMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.chi_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.chi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.clip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.cluster_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.coin_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.conj_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.contDiff_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.contDiff_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_fejer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_pairProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_trigProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_trigProd_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.continuous_walsh_relu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.cosh_add_mul_sinh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.decay_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_le_meanSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_le_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_nat_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dev_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dotProduct_mulVec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dot_sgn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.dot_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.eVariationOn_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.energy_crude_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.energy_le_of_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.energy_le_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.energy_main_far_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.energy_main_near_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_energy_near_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_iteratedDeriv_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_lower_of_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_mem_smallestEigenvalues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_strictMono_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exists_weight_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.expI_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.expI_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.expI_nat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.expI_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.exp_neg_third_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.expectation_trigProd_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.fejerMeasure_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.fejer_mul_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.fejer_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.fourier_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gramMatrix_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gramOptimum_le_of_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gramOptimum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.gramOptimum_unitClass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.hasDerivAt_expI_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.hasDerivAt_invExpPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.instIsProbabilityMeasureCubeCubeMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrableOn_kern_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_bandKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_bandWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_fejer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_gau_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_inv_one_add_mul_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_kern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_kernel_mul_pairProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_walsh_clip_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integrable_walsh_relu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_affine_mul_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_band_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_cubeMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_fejer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_fejerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_fejer_mul_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_fejer_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_pre_compl_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_sq_mul_pre_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_tri_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_tri_mul_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_walsh_relu_mul_expI' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.integral_walsh_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.interpolation_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.intervalIntegrable_of_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.inv_cube_mul_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.inv_le_of_psi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.iterate_derivative_eq_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.iteratedDeriv_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.le_gramOptimum_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.le_integral_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.le_minEigenvalue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.le_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.le_of_mem_smallestEigenvalues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.lintegral_cluster_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.lintegral_exp_dev_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.lintegral_inv_pow_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.lintegral_inv_pow_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.lintegral_inv_pow_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.lintegral_inv_pow_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.lintegral_split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.log_natCast_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.meanSq_mul_sq_le_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.meanSq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.measurableSet_mainSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.measurable_clipVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.measurable_cutBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.measurable_kern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.measurable_relu_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.measurable_walsh_relu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.measurable_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.mem_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.minEigenvalue_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.minEigenvalue_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.mult_const_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.mult_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.norm_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.norm_integral_low_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.norm_sum_expI_mul_trigProd_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.norm_transform_gau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.norm_transform_mul_sinc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.norm_transform_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.one_le_walsh_affine_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.pow_div_factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.pow_five_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.pre_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.prod_erase_abs_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.prod_ite_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.psi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.quadratic_le_integral_walsh_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.rate_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.reluUnits_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.relu_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.relu_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sSup_smallestEigenvaluesOfSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.scale_mem_unitClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sgn_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sgn_signMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.shift_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sinc_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sinc_mul_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sinc_pow_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sinc_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.smallestEigenvaluesOfSize_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.smallestEigenvaluesOfSize_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.smallestEigenvalues_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sq_norm_factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sq_norm_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sq_psi_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sq_walsh_relu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_abs_le_of_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_abs_slope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_chi_mul_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_chi_mul_chi'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_chi_mul_expI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_cube_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_dot_mul_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_expI_mul_trigProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_exp_mul_trigProd_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_inv_cube_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_inv_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_inv_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_low_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_off_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_part_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_prod_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_signs_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_sq_card_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_sq_norm_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_walsh_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_window_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_window_trigProd_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_window_walsh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.sum_window_walsh_relu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.tri_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.tri_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.tri_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.trigProd_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.two_le_card_of_mem_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.volume_small_psi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.volume_small_psi_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_cutBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_eq_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_relu_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_relu_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_relu_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousWeightReluGramSqrtLaw.walsh_relu_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
