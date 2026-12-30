@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "detail": "3.048765674865935e-08",
+      "name": "lower constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fourth power of the sine",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "product",
+      "ok": true
+    },
+    {
+      "detail": "12401569.670287479",
+      "name": "frequency integral",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kernel row",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "multiplier",
+      "ok": true
+    },
+    {
+      "detail": "56739863.49266789",
+      "name": "upper constant",
+      "ok": true
+    },
+    {
+      "detail": "4.255384324281948",
+      "name": "elementary constant",
+      "ok": true
+    },
+    {
+      "detail": "4190",
+      "name": "crossover",
+      "ok": true
+    },
+    {
+      "detail": "38.53853182364629",
+      "name": "at the least dimension: short",
+      "ok": true
+    },
+    {
+      "detail": "1.2449192611528708",
+      "name": "at the least dimension: shift",
+      "ok": true
+    },
+    {
+      "detail": "12.284640031992787",
+      "name": "at the least dimension: threshold",
+      "ok": true
+    },
+    {
+      "detail": "322.0",
+      "name": "at the least dimension: deviation",
+      "ok": true
+    },
+    {
+      "detail": "16.89711998488588",
+      "name": "at the least dimension: far",
+      "ok": true
+    },
+    {
+      "detail": "5.5108256237659905",
+      "name": "at the least dimension: small spread",
+      "ok": true
+    },
+    {
+      "detail": "337.5707838031556",
+      "name": "at the least dimension: off",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "capConst": {
+      "auxiliary": false,
+      "key": "capConst",
+      "note": "Constant of the elementary bound, rounded up",
+      "ratio": null,
+      "raw": "4.26",
+      "tex": "4.26",
+      "word": null
+    },
+    "crossover": {
+      "auxiliary": false,
+      "key": "crossover",
+      "note": "Value of log n that the comparison needs, rounded down",
+      "ratio": null,
+      "raw": "4190",
+      "tex": "4190",
+      "word": null
+    },
+    "lowerConst": {
+      "auxiliary": false,
+      "key": "lowerConst",
+      "note": "Constant of the lower bound, rounded down",
+      "ratio": null,
+      "raw": "3.04",
+      "tex": "3.04\\cdot10^{-8}",
+      "word": null
+    },
+    "upperNeuron": {
+      "auxiliary": false,
+      "key": "upperNeuron",
+      "note": "Constant of the single-neuron bound, rounded up",
+      "ratio": null,
+      "raw": "5.68",
+      "tex": "5.68\\cdot10^7",
+      "word": null
+    }
+  }
+}
